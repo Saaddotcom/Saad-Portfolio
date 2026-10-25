@@ -1,67 +1,150 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
-import gsap from 'gsap'
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
-import { CustomEase } from 'gsap/CustomEase'
-import GooeyNav from './GooeyNav'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { socials, site } from '../data/site'
+import { startScroll, stopScroll } from '../lib/smoothScroll'
 
-gsap.registerPlugin(ScrollToPlugin, CustomEase)
-CustomEase.create('main', '0.16, 1, 0.3, 1')
+const desktopLinks = [
+  { label: 'Work', to: '/work' },
+  { label: 'About', to: '/#about' },
+  { label: 'Contact', to: '/#contact' }
+]
+
+const menuLinks = [
+  { label: 'Home', to: '/#top', index: '01' },
+  { label: 'Work', to: '/work', index: '02' },
+  { label: 'About', to: '/#about', index: '03' },
+  { label: 'Contact', to: '/#contact', index: '04' }
+]
+
+function isActivePath(to, location) {
+  if (to === '/work') return location.pathname.startsWith('/work')
+  if (to === '/#about') return location.pathname === '/' && location.hash === '#about'
+  if (to === '/#contact') return location.pathname === '/' && location.hash === '#contact'
+  if (to === '/#top') return location.pathname === '/' && (!location.hash || location.hash === '#top')
+  return false
+}
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
   const location = useLocation()
-  const navigate = useNavigate()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    setOpen(false)
+  }, [location.pathname, location.hash])
+
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', open)
+    if (open) stopScroll()
+    else startScroll()
+
+    return () => {
+      document.body.classList.remove('menu-open')
+      startScroll()
+    }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 861px)')
+    const onChange = (event) => {
+      if (event.matches) setOpen(false)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  const scrollToHash = (hash) => {
-    const target = document.querySelector(hash)
-    if (!target) {
-      gsap.to(window, { duration: 0.7, ease: 'main', scrollTo: { y: 0 } })
-      return
-    }
-    gsap.to(window, {
-      duration: 1,
-      ease: 'main',
-      scrollTo: { y: target, offsetY: 90 }
-    })
-  }
-
-  const handleAnchor = (hash) => {
-    if (location.pathname !== '/') {
-      navigate('/')
-      requestAnimationFrame(() => {
-        setTimeout(() => scrollToHash(hash), 90)
-      })
-      return
-    }
-    scrollToHash(hash)
-  }
-
-  const navItems = useMemo(() => ([
-    { label: 'Home', href: '#hero', action: () => handleAnchor('#hero') },
-    { label: 'Work', href: '/work', action: () => navigate('/work') },
-    { label: 'Skills', href: '#skills', action: () => handleAnchor('#skills') },
-    { label: 'Contact', href: '#contact', action: () => handleAnchor('#contact') }
-  ]), [location.pathname])
-
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
-      <nav className="site-nav">
-        <Link to="/" className="nav-logo magnetic-target">MS</Link>
-        <GooeyNav
-          items={navItems}
-          particleCount={15}
-          colors={[1, 2, 3, 1, 2, 3, 1, 4]}
-          initialActiveIndex={location.pathname === '/work' ? 1 : 0}
-          onItemSelect={(item) => item.action()}
-        />
-      </nav>
-    </header>
+    <>
+      <header className="site-header">
+        <nav className="site-nav container" aria-label="Primary">
+          <Link to="/#top" className="brand" aria-label={`${site.name} — home`}>
+            {site.name}
+          </Link>
+
+          <div className="nav-links">
+            {desktopLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                aria-current={isActivePath(link.to, location) ? 'page' : undefined}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <span className="nav-status">
+            <span className="status-dot" aria-hidden="true" />
+            Available for work
+          </span>
+
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span />
+            <span />
+          </button>
+        </nav>
+      </header>
+
+      <div
+        id="mobile-menu"
+        className={`mobile-menu ${open ? 'is-open' : ''}`}
+        aria-hidden={!open}
+        inert={open ? undefined : ''}
+      >
+        <nav className="mobile-menu-links" aria-label="Mobile">
+          {menuLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              aria-current={isActivePath(link.to, location) ? 'page' : undefined}
+              onClick={() => {
+                setOpen(false)
+                document.body.classList.remove('menu-open')
+                startScroll()
+              }}
+            >
+              {link.label}
+              <span>{link.index}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mobile-menu-foot">
+          <div>
+            <p className="eyebrow">Get in touch</p>
+            <a className="link-line" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </div>
+          <div className="mobile-menu-socials">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target={social.href.startsWith('http') ? '_blank' : undefined}
+                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {social.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
   )
 }

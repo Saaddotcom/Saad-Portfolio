@@ -1,95 +1,89 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import CircularGallery from '../components/CircularGallery'
-import Ascension from '../assets/Ascension.png'
-import LostEmbrace from '../assets/Lost Embrace.png'
-import Perspective from '../assets/Perspective.png'
-
-gsap.registerPlugin(ScrollTrigger)
-
-const PROJECTS = [
-  { id: 'ascension', text: 'Ascension', image: Ascension },
-  { id: 'lost-embrace', text: 'Lost Embrace', image: LostEmbrace },
-  { id: 'perspective', text: 'Perspective', image: Perspective },
-  { id: 'divo', text: 'DIVO', image: '/DIVO.png' },
-  { id: 'mahoraga', text: 'MAHORAGA', image: '/MAHORAGA.png' },
-  { id: 'porsche', text: 'PORSCHE', image: '/PORSCHE.png' },
-  { id: 'ryomen-sukuna', text: 'Ryomen_Sukuna', image: '/Ryomen_Sukuna.png' },
-  { id: 'supra', text: 'SUPRA', image: '/SUPRA.png' },
-  { id: 'toji', text: 'TOJI', image: '/TOJI.png' }
-]
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { categories, projects } from '../data/projects'
+import { usePageMeta } from '../hooks/usePageMeta'
+import Reveal from '../components/Reveal'
+import { ArrowUpRight } from '../components/Icons'
 
 export default function WorkPage() {
-  const [activeProject, setActiveProject] = useState(null)
-  const sectionRef = useRef(null)
-  const headingRef = useRef(null)
+  const [filter, setFilter] = useState('All')
 
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') setActiveProject(null)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  usePageMeta(
+    'Work — Muhammad Saad',
+    'Selected poster, character, automotive, and art direction projects by Muhammad Saad.'
+  )
 
-  useLayoutEffect(() => {
-    if (!sectionRef.current || !headingRef.current) return undefined
-    const ctx = gsap.context(() => {
-      gsap.to(headingRef.current, {
-        opacity: 0,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top+=20',
-          end: 'top+=120 top',
-          scrub: true
-        }
-      })
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
+  const filtered = useMemo(
+    () => (filter === 'All' ? projects : projects.filter((project) => project.category === filter)),
+    [filter]
+  )
 
   return (
-    <section className="work-page work-circular" ref={sectionRef}>
-      <div className="work-page-head">
-        <p className="section-kicker">Work Gallery</p>
-        <h2 ref={headingRef}>My Projects</h2>
-      </div>
-      <div className="work-circular-stage">
-        <CircularGallery
-          items={PROJECTS}
-          /* Slightly shallower bend for clearer separation on mobile */
-          bend={2.5} 
-          textColor="#ffffff"
-          borderRadius={0.05}
-          scrollEase={0.06}
-          mass={0.6} 
-          onItemOpen={(item) => {
-            if (item?.id) {
-              setActiveProject(item)
-              return
-            }
-            if (item?.image) window.open(item.image, '_blank', 'noopener,noreferrer')
-          }}
-        />
-      </div>
-      {activeProject && (
-        <div
-          className="work-lightbox"
-          style={{ opacity: 1, pointerEvents: 'auto' }}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setActiveProject(null)
-          }}
-        >
-          <button type="button" className="lightbox-close" onClick={() => setActiveProject(null)} aria-label="Close fullscreen project view">
-            X
-          </button>
-          <div className="work-lightbox-content">
-            <img src={activeProject.image} alt={activeProject.text} />
-            <p>{activeProject.text}</p>
+    <div className="page">
+      <section className="work-head container">
+        <div className="work-head-top">
+          <div>
+            <p className="section-index">Work — 2025/26</p>
+            <h1>
+              Selected
+              <br />
+              <em>projects.</em>
+            </h1>
           </div>
+          <p className="work-count">{projects.length} projects</p>
         </div>
-      )}
-    </section>
+        <p className="work-intro">
+          A collection of self-initiated poster, character, and automotive work designed in
+          Canva. Each piece is built around a single idea — then edited until only that idea
+          remains.
+        </p>
+      </section>
+
+      <div className="container">
+        <div className="filters" role="group" aria-label="Filter projects by category">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={`filter-btn ${filter === category ? 'is-active' : ''}`}
+              aria-pressed={filter === category}
+              onClick={() => setFilter(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        <div className="work-grid">
+          {filtered.map((project, index) => (
+            <Reveal className="work-card" key={project.slug} delay={(index % 3) * 60}>
+              <Link to={`/work/${project.slug}`}>
+                <div className="work-card-media">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} — ${project.category} poster by Muhammad Saad`}
+                    width={project.width}
+                    height={project.height}
+                    loading="lazy"
+                  />
+                  <span className="work-card-view">
+                    View project
+                    <ArrowUpRight />
+                  </span>
+                </div>
+                <div className="work-card-meta">
+                  <h2 className="work-card-title">{project.title}</h2>
+                  <p className="work-card-cat">
+                    {project.category}
+                    <br />
+                    {project.year}
+                  </p>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </div>
   )
 }

@@ -1,17 +1,19 @@
-import Hero from '../components/Hero';
-import About from '../components/About';
-import FeaturedWorkTop3 from '../components/FeaturedWorkTop3';
-import Skills from '../components/Skills';
-import Contact from '../components/Contact';
+import Hero from '../components/Hero'
+import SelectedWork from '../components/SelectedWork'
+import About from '../components/About'
+import Experience from '../components/Experience'
+import Skills from '../components/Skills'
+import Contact from '../components/Contact'
 
-const Home = () => (
-  <>
-    <Hero />
-    <About />
-    <FeaturedWorkTop3 />
-    <Skills />
-    <Contact />
-  </>
-);
-
-export default Home;
+export default function Home() {
+  return (
+    <div className="page">
+      <Hero />
+      <SelectedWork />
+      <About />
+      <Experience />
+      <Skills />
+      <Contact />
+    </div>
+  )
+}

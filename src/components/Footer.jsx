@@ -1,79 +1,92 @@
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
-import SpotlightCard from './ui/SpotlightCard';
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { site, socials } from '../data/site'
+import { ArrowUp } from './Icons'
+
+function useLocalTime(timeZone) {
+  const [time, setTime] = useState('')
+
+  useEffect(() => {
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    })
+
+    const update = () => setTime(formatter.format(new Date()))
+    update()
+    const interval = setInterval(update, 30000)
+    return () => clearInterval(interval)
+  }, [timeZone])
+
+  return time
+}
 
 export default function Footer() {
-  const iconLinkStyle = {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '45px',
-    height: '45px',
-    color: 'var(--cyan)',
-    fontSize: '1.4rem',
-    transition: 'all 0.3s ease',
-    textDecoration: 'none',
-    position: 'relative',
-    zIndex: 2,
-    background: 'transparent'
-  };
+  const time = useLocalTime(site.timeZone)
+
+  const backToTop = () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+  }
 
   return (
-    <footer
-      className="site-footer"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '2rem',
-        padding: '5rem 2rem 3rem',
-        borderTop: '1px solid rgba(0,229,255,0.15)',
-        background: 'linear-gradient(to bottom, transparent, rgba(0,229,255,0.03))',
-        color: 'var(--text-muted)',
-      }}
-    >
-      <div style={{ display: 'flex', gap: '1.5rem' }}>
-        
-        {/* GitHub Spotlight Icon */}
-        <SpotlightCard 
-          spotlightColor="rgba(0, 229, 255, 0.4)" 
-          className="footer-icon-wrapper"
-        >
-          <a 
-            href="https://github.com/Saaddotcom" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            style={iconLinkStyle}
-            aria-label="GitHub"
-          >
-            <FaGithub />
-          </a>
-        </SpotlightCard>
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-top">
+          <div>
+            <p className="footer-brand">{site.name}</p>
+            <p className="footer-tag">
+              AI student and creative designer. Building visual work with intent.
+            </p>
+          </div>
 
-        {/* LinkedIn Spotlight Icon */}
-        <SpotlightCard 
-          spotlightColor="rgba(168, 85, 247, 0.4)" 
-          className="footer-icon-wrapper"
-        >
-          <a 
-            href="https://www.linkedin.com/in/muhammad-saad-60b700301/" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            style={iconLinkStyle}
-            aria-label="LinkedIn"
-          >
-            <FaLinkedinIn />
-          </a>
-        </SpotlightCard>
-      </div>
+          <div className="footer-cols">
+            <div className="footer-col">
+              <p className="eyebrow">Navigate</p>
+              <Link to="/#top">Home</Link>
+              <Link to="/work">Work</Link>
+              <Link to="/#about">About</Link>
+              <Link to="/#contact">Contact</Link>
+            </div>
 
-      <div style={{ textAlign: 'center', fontSize: '0.85rem', opacity: 0.8 }}>
-        <p style={{ margin: 0, color: 'var(--text)', fontWeight: 500, letterSpacing: '0.05em' }}>
-          MUHAMMAD SAAD
-        </p>
-        <p style={{ margin: '0.5rem 0 0', color: 'var(--text-muted)' }}>
-          © 2026 · Karachi, Pakistan
-        </p>
+            <div className="footer-col">
+              <p className="eyebrow">Elsewhere</p>
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith('http') ? '_blank' : undefined}
+                  rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  {social.label}
+                </a>
+              ))}
+            </div>
+
+            <div className="footer-col">
+              <p className="eyebrow">Contact</p>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={site.phoneHref}>{site.phone}</a>
+              <a href={site.resume} download>
+                Résumé
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {site.name}
+          </span>
+          <span className="footer-clock">Karachi — {time}</span>
+          <button type="button" className="to-top" onClick={backToTop}>
+            Back to top
+            <ArrowUp />
+          </button>
+        </div>
       </div>
     </footer>
-  );
+  )
 }
