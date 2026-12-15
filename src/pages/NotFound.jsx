@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from '../components/Icons'
 
 export default function NotFound() {
   usePageMeta(
-    'Page not found — Muhammad Saad',
+    'Page not found, Muhammad Saad',
     'The page you were looking for does not exist.'
   )
 
@@ -15,8 +15,8 @@ export default function NotFound() {
         Lost the <em>frame.</em>
       </h1>
       <p>
-        This page doesn&apos;t exist — or it was edited out. Head back to the work and pick up
-        the thread.
+        This page doesn&apos;t exist, or it was edited out. Head back to the work or
+        return home.
       </p>
       <div className="hero-actions">
         <Link className="btn btn-primary" to="/">

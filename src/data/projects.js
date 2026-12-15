@@ -1,208 +1,276 @@
 export const projects = [
   {
+    slug: 'subdeck',
+    title: 'SUBDECK',
+    category: 'Interactive / Code',
+    badge: 'Live App',
+    year: '2026',
+    image: '/SUBDECK.png',
+    imageFit: 'contain',
+    width: 1280,
+    height: 800,
+    summary: 'A browser-based 8-voice groovebox and live loop station with 16-bit stereo .WAV recording.',
+    role: 'Concept, interface design, audio engine development',
+    tools: ['JavaScript', 'Web Audio API', 'HTML/CSS', 'Python serve.py'],
+    deliverables: ['8-Voice Groovebox', 'Live Loop Station', '16-Bit Stereo WAV Recording'],
+    featured: true,
+    aspectRatio: '16:10 (Web)',
+    liveUrl: 'https://subdeck-tau.vercel.app/',
+    githubUrl: 'https://github.com/Saaddotcom',
+    swatches: ['#0A0C12', '#3B52FF', '#8B5CF6', '#131722', '#F2F4F8'],
+    overview:
+      'SUBDECK is a browser-based music workstation built around an 8-voice groovebox and live loop station. It runs entirely client-side: engine.js drives the audio graph, app.js runs the interface, and serve.py provides a lightweight local server. Users can sequence voices, layer loops, and capture takes as 16-bit stereo .WAV files without installing a DAW.',
+    approach: [
+      'Built the audio engine in engine.js with an 8-voice synth and live loop capture.',
+      'Designed the tactile interface across app.js, index.html, and styles.css so transport, voice, and recording controls stay immediate.',
+      'Added 16-bit stereo .WAV export and a small serve.py entry point for running the app locally.'
+    ],
+    outcome:
+      'A live browser groovebox at subdeck-tau.vercel.app for sketching beats, looping layers, and recording 16-bit stereo WAV files without desktop software.'
+  },
+  {
     slug: 'ascension',
     title: 'Ascension',
     category: 'Art Direction',
+    badge: 'Surreal Study',
     year: '2025',
     image: '/work/ascension.webp',
     width: 735,
     height: 980,
     summary: 'A surreal vertical study of light, altitude, and quiet momentum.',
     role: 'Art direction, composition, typography',
-    tools: ['Canva', 'AI-assisted imagery'],
-    deliverables: ['Key visual', 'Poster', 'Social crop'],
+    tools: ['Canva', 'Generative Synthesis'],
+    deliverables: ['Key Visual', 'Fine Art Poster', 'Print Ready Crop'],
     featured: true,
+    aspectRatio: '3:4',
+    swatches: ['#0A1118', '#2D5B7A', '#89B8D0', '#E5EDF2', '#3B52FF'],
     overview:
-      'Ascension began as an experiment in vertical tension: how far can a single figure be pushed upward before the frame feels unstable? The composition leans on negative space and a restrained, cool light source to suggest movement without motion.',
+      'Ascension explores vertical tension and emotional scale: how far can a single figure be suspended before the composition feels ungrounded? Negative space and a cold celestial light source create quiet, breathtaking elevation.',
     approach: [
-      'Built the frame around a strong vertical axis with deliberate breathing room.',
-      'Used atmospheric contrast to separate foreground, subject, and horizon.',
-      'Kept typography minimal so the image carries the narrative.',
+      'Anchored the frame along a strict vertical center line with generous atmospheric breathing room.',
+      'Separated foreground, subject, and horizon through graduated haze and specular illumination.',
+      'Kept typography restrained and geometric so the stillness carries the narrative weight.'
     ],
     outcome:
-      'The final piece reads as a quiet, cinematic moment — a still frame from a story that continues beyond the crop.'
+      'A cinematic, museum-grade poster that functions like a captured film still from an unfolding epic.'
+  },
+  {
+    slug: 'supra',
+    title: 'Supra MK4',
+    category: 'Automotive',
+    badge: 'JDM Icon',
+    year: '2026',
+    image: '/work/supra.webp',
+    width: 1080,
+    height: 1920,
+    summary: 'A high-octane vertical automotive poster celebrating the legendary MK4 silhouette.',
+    role: 'Graphic design, composition, color grading',
+    tools: ['Canva', 'Generative Synthesis'],
+    deliverables: ['Story Poster 9:16', 'Social Feed Crop', 'Wall Art'],
+    featured: true,
+    aspectRatio: '9:16 (Story)',
+    swatches: ['#0D0B0E', '#E63946', '#FFB703', '#1F2430', '#F8F9FA'],
+    overview:
+      'Built specifically for the vertical scroll. The Supra MK4 piece translates raw JDM culture into an electric, high-contrast poster with steep diagonal momentum, asphalt reflections, and aggressive editorial typography.',
+    approach: [
+      'Structured the composition along a 45-degree motion vector to create instant speed.',
+      'Tuned rich taillight amber reflections against deep midnight asphalt tones.',
+      'Layered industrial technical stamps and spec blocks to honor the MK4 heritage.'
+    ],
+    outcome:
+      'An arresting visual that breaks through busy feeds and commands wall-art presence.'
+  },
+  {
+    slug: 'ryomen-sukuna',
+    title: 'Ryomen Sukuna',
+    category: 'Anime & Dark',
+    badge: 'Dark Fantasy',
+    year: '2026',
+    image: '/work/ryomen-sukuna.webp',
+    width: 1003,
+    height: 564,
+    summary: 'A wide-format dark fantasy character study built on asymmetry, crimson hues, and menace.',
+    role: 'Art direction, poster design, typography',
+    tools: ['Canva', 'Generative Synthesis'],
+    deliverables: ['Cinematic Banner', 'Wide Poster', 'Desktop Wall Art'],
+    featured: true,
+    aspectRatio: '16:9',
+    swatches: ['#080406', '#9B111E', '#E84545', '#2B1B24', '#FAF0F2'],
+    overview:
+      'Inspired by Jujutsu Kaisen’s King of Curses, this wide composition balances negative space and crimson illumination to signal dread without resorting to decorative noise.',
+    approach: [
+      'Placed the focal figure off-center to let the empty shadows feel dangerous and active.',
+      'Used stark crimson side-lighting to chisel the facial tattoos and posture against pitch darkness.',
+      'Paired subtle kanji typography with razor-sharp modern sans type.'
+    ],
+    outcome:
+      'A striking wide-format key visual that captures the intimidating energy of dark fantasy anime.'
+  },
+  {
+    slug: 'toji',
+    title: 'Toji Fushiguro',
+    category: 'Anime & Dark',
+    badge: 'Cinematic Standoff',
+    year: '2026',
+    image: '/work/toji.webp',
+    width: 1774,
+    height: 736,
+    summary: 'A wide cinematic standoff study in contrast featuring the Sorcerer Killer.',
+    role: 'Art direction, poster composition',
+    tools: ['Canva', 'Generative Synthesis'],
+    deliverables: ['Cinematic Letterbox Poster', 'Panoramic Banner', 'Social Crop'],
+    featured: true,
+    aspectRatio: '21:9 (Ultrawide)',
+    swatches: ['#0B0E14', '#202938', '#4A5B73', '#94A3B8', '#F1F5F9'],
+    overview:
+      'Toji uses the extreme panoramic width of a film letterbox to freeze a quiet moment before an explosive clash. What is omitted from the frame carries as much tension as the subject itself.',
+    approach: [
+      'Framed the character low and off-axis to suggest lethal, impending forward momentum.',
+      'Employed cold desaturated steel-grey grading with stark rim lighting.',
+      'Kept branding and type minimal to let the cinematic staging breathe.'
+    ],
+    outcome:
+      'A widescreen poster that looks like an unreleased frame from a high-budget animated feature.'
+  },
+  {
+    slug: 'mahoraga',
+    title: 'Mahoraga',
+    category: 'Anime & Dark',
+    badge: 'Divine Dread',
+    year: '2026',
+    image: '/work/mahoraga.webp',
+    width: 1080,
+    height: 1350,
+    summary: 'A monumental dark portrait exploring divine dread and inescapable adaptation.',
+    role: 'Art direction, character poster',
+    tools: ['Canva', 'Generative Synthesis'],
+    deliverables: ['Character Poster 4:5', 'Fine Art Print'],
+    featured: false,
+    aspectRatio: '4:5',
+    swatches: ['#0A090C', '#2E2833', '#837A8C', '#D1CAD8', '#7C4DFF'],
+    overview:
+      'A character piece focused entirely on presence over motion. Mahoraga’s eight-handled wheel and colossal anatomy emerge deliberately from impenetrable shadow.',
+    approach: [
+      'Withheld explicit lighting on the anatomy to force the viewer to look closer.',
+      'Used a solitary directional key light to highlight the silhouette of the dharma wheel.',
+      'Stacked vertical monospaced type blocks reminiscent of ancient stone monoliths.'
+    ],
+    outcome:
+      'A quiet, brooding, heavy composition that stays in your head.'
+  },
+  {
+    slug: 'porsche',
+    title: 'Porsche 911',
+    category: 'Automotive',
+    badge: 'German Precision',
+    year: '2026',
+    image: '/work/porsche.webp',
+    width: 453,
+    height: 800,
+    summary: 'Stripping automotive layout back to essentials: iconic silhouette, light, and geometry.',
+    role: 'Graphic design, layout, typography',
+    tools: ['Canva'],
+    deliverables: ['Editorial Poster', 'Brand Layout', 'Print Art'],
+    featured: false,
+    aspectRatio: '9:16',
+    swatches: ['#0E1015', '#242B38', '#64748B', '#CBD5E1', '#3346E8'],
+    overview:
+      'An exercise in strict industrial design discipline. Removing neon clutter and artificial flares leaves only the iconic 911 rear profile, pristine highlights, and Swiss-influenced type.',
+    approach: [
+      'Established a clean vertical hierarchy that lets the car command optical gravity.',
+      'Generously tracked technical headers for an understated, premium editorial feel.',
+      'Used hard tonal contrast on the metallic bodywork to accentuate form.'
+    ],
+    outcome:
+      'A refined, campaign-worthy automotive poster that honors pure industrial design.'
+  },
+  {
+    slug: 'divo',
+    title: 'Bugatti Divo',
+    category: 'Automotive',
+    badge: 'Hypercar Silhouette',
+    year: '2026',
+    image: '/work/divo.webp',
+    width: 273,
+    height: 593,
+    summary: 'A razor-sharp vertical study of hypercar aerodynamics and menacing silhouette.',
+    role: 'Graphic design, composition',
+    tools: ['Canva', 'Generative Synthesis'],
+    deliverables: ['Vertical Poster', 'Mobile Lockscreen Art', 'Social Format'],
+    featured: false,
+    aspectRatio: '9:19',
+    swatches: ['#080A0F', '#152438', '#00B4D8', '#90E0EF', '#F0F8FF'],
+    overview:
+      'Crafted for tall mobile screens. The Bugatti Divo poster contrasts matte carbon black with French Racing cyan aero fins, capturing hyper-engineering in a razor-sharp vertical frame.',
+    approach: [
+      'Composed with ample lateral negative space to let the aerodynamic center fin pierce the frame.',
+      'Saturated cyan accents that provide vibrant focal highlights against obsidian textures.',
+      'Subtle baseline typography indicating vehicle specs and classification.'
+    ],
+    outcome:
+      'A high-contrast mobile-native visual that commands instant attention during fast vertical scrolling.'
   },
   {
     slug: 'lost-embrace',
     title: 'Lost Embrace',
     category: 'Art Direction',
+    badge: 'Atmospheric Warmth',
     year: '2025',
     image: '/work/lost-embrace.webp',
     width: 736,
     height: 920,
-    summary: 'A melancholic composition balancing softness with quiet tension.',
-    role: 'Art direction, colour, composition',
-    tools: ['Canva', 'AI-assisted imagery'],
-    deliverables: ['Key visual', 'Poster'],
-    featured: true,
+    summary: 'A warm, melancholic composition exploring memory, haze, and quiet distance.',
+    role: 'Art direction, color grading',
+    tools: ['Canva', 'Generative Synthesis'],
+    deliverables: ['Key Visual', 'Fine Art Poster'],
+    featured: false,
+    aspectRatio: '4:5',
+    swatches: ['#1C1412', '#6E473B', '#BA8B73', '#E8D5C8', '#F5ECE5'],
     overview:
-      'Lost Embrace is an exercise in emotional restraint. Instead of leaning on dramatic contrast, the piece holds a single soft moment long enough for the mood to settle — warmth and distance in the same frame.',
+      'Lost Embrace explores emotional restraint through a tight, warm palette. Rather than sharp drama, the frame holds a soft nostalgic moment long enough for quiet feeling to surface.',
     approach: [
-      'Reduced the palette to a narrow, warm range to keep the emotion consistent.',
-      'Used proximity and cropping to imply intimacy without showing resolution.',
-      'Let grain and haze carry texture rather than adding decorative elements.',
+      'Restricted the gamut to warm sepia, terracotta, and soft ambient glow.',
+      'Relied on film grain and atmospheric blur rather than overt digital ornamentation.',
+      'Anchored the frame with a delicate, unhurried typography system.'
     ],
     outcome:
-      'A poster that feels remembered rather than staged — the visual equivalent of a half-finished sentence.'
+      'A poster that feels like a cherished, half-remembered memory rather than a staged graphic.'
   },
   {
     slug: 'perspective',
     title: 'Perspective',
-    category: 'Poster',
+    category: 'Art Direction',
+    badge: 'Monochrome Scale',
     year: '2025',
     image: '/work/perspective.webp',
     width: 471,
     height: 589,
-    summary: 'A bold study of scale, direction, and emotional focus.',
-    role: 'Graphic design, layout, typography',
+    summary: 'A stark monochrome study of architectural geometry, scale, and emotional focus.',
+    role: 'Graphic design, grid system, typography',
     tools: ['Canva'],
-    deliverables: ['Poster', 'Layout system'],
-    featured: true,
+    deliverables: ['Grid Poster', 'Layout System'],
+    featured: false,
+    aspectRatio: '4:5',
+    swatches: ['#0F0F12', '#2A2C35', '#6B6E7E', '#C2C5D6', '#FFFFFF'],
     overview:
-      'Perspective explores how fast a viewer can be moved by scale alone. A single dominant form anchors the composition while smaller elements pull the eye in conflicting directions, creating a controlled sense of unease.',
+      'A study in scale tension. By locking the design to an uncompromising geometric grid and breaking it in one deliberate coordinate, the composition pulls the viewer in with optical curiosity.',
     approach: [
-      'Set a strict geometric grid, then broke it in one deliberate place.',
-      'Used scale contrast instead of colour to create hierarchy.',
-      'Treated type as a compositional element rather than a caption.',
+      'Built a stark dual-tone monochrome contrast hierarchy.',
+      'Used pure scale and angle contrast instead of color to generate depth.',
+      'Integrated type as an architectural load-bearing element rather than a caption.'
     ],
     outcome:
-      'A compact, high-impact poster that rewards a second look and holds up at both thumbnail and full size.'
-  },
-  {
-    slug: 'divo',
-    title: 'Divo',
-    category: 'Poster',
-    year: '2026',
-    image: '/work/divo.webp',
-    width: 273,
-    height: 593,
-    summary: 'A tall, editorial character poster built around silhouette.',
-    role: 'Graphic design, composition',
-    tools: ['Canva', 'AI-assisted imagery'],
-    deliverables: ['Poster', 'Social format'],
-    overview:
-      'Divo is built for the vertical scroll: a long frame, a single silhouette, and just enough detail to make the viewer stop. The narrow format turns pacing into part of the design.',
-    approach: [
-      'Composed for a tall crop so the figure reads instantly on mobile.',
-      'Used a limited palette to keep attention on shape and stance.',
-      'Balanced heavy negative space with one dense focal area.',
-    ],
-    outcome:
-      'A scroll-native poster that keeps its presence at small sizes without feeling busy.'
-  },
-  {
-    slug: 'mahoraga',
-    title: 'Mahoraga',
-    category: 'Character',
-    year: '2026',
-    image: '/work/mahoraga.webp',
-    width: 1080,
-    height: 1350,
-    summary: 'A character-driven poster exploring menace through restraint.',
-    role: 'Art direction, poster design',
-    tools: ['Canva', 'AI-assisted imagery'],
-    deliverables: ['Poster', 'Social crop'],
-    overview:
-      'Mahoraga is about presence rather than action. The frame withholds movement and lets tension build through posture, darkness, and a single directional light.',
-    approach: [
-      'Kept the subject partially obscured to make the viewer lean in.',
-      'Used deep shadows and a narrow highlight to define form.',
-      'Held back on effects so the silhouette does the work.',
-    ],
-    outcome:
-      'A poster that feels heavier than its palette — quiet, deliberate, and a little unsettling.'
-  },
-  {
-    slug: 'porsche',
-    title: 'Porsche',
-    category: 'Automotive',
-    year: '2026',
-    image: '/work/porsche.webp',
-    width: 453,
-    height: 800,
-    summary: 'An automotive poster trading noise for precision.',
-    role: 'Graphic design, layout, typography',
-    tools: ['Canva'],
-    deliverables: ['Poster', 'Ad layout'],
-    overview:
-      'Porsche strips the automotive poster back to essentials: one car, one line of type, one direction of light. The restraint is the point — it makes the object feel considered rather than advertised.',
-    approach: [
-      'Built a clean vertical hierarchy so the car owns the frame.',
-      'Used a tight type system with generous tracking for a premium feel.',
-      'Avoided gradients and glows in favour of hard, simple edges.',
-    ],
-    outcome:
-      'A composed, campaign-ready layout that reads as a brand piece rather than fan art.'
-  },
-  {
-    slug: 'ryomen-sukuna',
-    title: 'Ryomen Sukuna',
-    category: 'Character',
-    year: '2026',
-    image: '/work/ryomen-sukuna.webp',
-    width: 1003,
-    height: 564,
-    summary: 'A wide character composition built on asymmetry and threat.',
-    role: 'Art direction, poster design',
-    tools: ['Canva', 'AI-assisted imagery'],
-    deliverables: ['Poster', 'Banner'],
-    overview:
-      'A landscape format forces a different kind of tension: the subject has room to move, so the composition has to imply that it will. Asymmetry and off-centre weight do most of the work here.',
-    approach: [
-      'Used the wide frame to create distance and unease.',
-      'Placed the focal point off-centre to keep the eye moving.',
-      'Kept typography small and sparse to protect the image.',
-    ],
-    outcome:
-      'A banner-scale piece that still feels intimate — and slightly dangerous.'
-  },
-  {
-    slug: 'supra',
-    title: 'Supra',
-    category: 'Automotive',
-    year: '2026',
-    image: '/work/supra.webp',
-    width: 1080,
-    height: 1920,
-    summary: 'A vertical automotive poster designed for the feed.',
-    role: 'Graphic design, composition',
-    tools: ['Canva', 'AI-assisted imagery'],
-    deliverables: ['Story poster', 'Feed crop'],
-    overview:
-      'Supra is built for a phone screen first. The tall format lets the car occupy the frame like a portrait, with type placed to frame rather than interrupt it.',
-    approach: [
-      'Designed at story ratio, then checked readability at feed scale.',
-      'Used a single strong diagonal to give the still frame momentum.',
-      'Kept the type block flush and quiet so the car stays the subject.',
-    ],
-    outcome:
-      'A native-feeling social piece that looks intentional in a feed full of noise.'
-  },
-  {
-    slug: 'toji',
-    title: 'Toji',
-    category: 'Character',
-    year: '2026',
-    image: '/work/toji.webp',
-    width: 1774,
-    height: 736,
-    summary: 'A cinematic wide-frame character study in contrast.',
-    role: 'Art direction, poster design',
-    tools: ['Canva', 'AI-assisted imagery'],
-    deliverables: ['Poster', 'Banner'],
-    overview:
-      'Toji uses the width of the frame to stage a standoff. The composition is built around what is not shown — the space between the subject and the edge carries as much weight as the subject itself.',
-    approach: [
-      'Framed the subject low and off-axis to suggest movement into the scene.',
-      'Used hard tonal contrast to separate figure from environment.',
-      'Let the wide crop create a cinematic, letterboxed feel.',
-    ],
-    outcome:
-      'A wide-format piece that reads like a still from a film rather than a poster.'
+      'A high-impact, graphic poster that rewards a second look at both thumbnail and full print dimensions.'
   }
 ]
 
-export const categories = ['All', 'Art Direction', 'Poster', 'Character', 'Automotive']
+export const categories = [
+  'All',
+  'Anime & Dark',
+  'Automotive',
+  'Interactive / Code',
+  'Art Direction'
+]
 
 export const featuredProjects = projects.filter((project) => project.featured)
 

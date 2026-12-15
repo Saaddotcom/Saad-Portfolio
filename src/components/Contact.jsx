@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { site, socials } from '../data/site'
 import Reveal from './Reveal'
+import AvailabilityBadge from './AvailabilityBadge'
 import { ArrowUpRight, CheckIcon, CopyIcon } from './Icons'
 
 export default function Contact() {
@@ -14,19 +15,22 @@ export default function Contact() {
       await navigator.clipboard.writeText(site.email)
       setCopied(true)
       clearTimeout(timer.current)
-      timer.current = setTimeout(() => setCopied(false), 2000)
+      timer.current = setTimeout(() => setCopied(false), 2200)
     } catch {
       window.location.href = `mailto:${site.email}`
     }
   }
 
   return (
-    <section id="contact" className="contact-section">
+    <section id="contact" className="contact-section section">
       <div className="container">
         <Reveal>
-          <p className="section-index">05 — Contact</p>
+          <div className="contact-head-meta">
+            <p className="section-index">05. Inquiries &amp; Collaborations</p>
+            <AvailabilityBadge />
+          </div>
           <h2 className="contact-title">
-            Let&apos;s make something <em>worth looking at.</em>
+            Let&apos;s build something <em>worth stopping for.</em>
           </h2>
         </Reveal>
 
@@ -37,37 +41,41 @@ export default function Contact() {
               <ArrowUpRight />
             </a>
             <p className="contact-note">
-              Open to freelance projects, collaborations, and creative opportunities across
-              AI and design.
+              Open for freelance commissions, poster art direction, automotive projects,
+              and AI-driven creative collaborations. Based in Karachi, working worldwide.
             </p>
 
             <div className="contact-actions">
               <a
                 className="btn btn-primary"
-                href={`mailto:${site.email}?subject=Project%20enquiry`}
+                href={`mailto:${site.email}?subject=Project%20Inquiry%20%E2%80%94%20Muhammad%20Saad`}
               >
-                Start a project
+                Start an Inquiry
                 <ArrowUpRight />
               </a>
               <a className="btn btn-ghost" href={site.resume} download>
-                Download CV
+                Download Resume
               </a>
             </div>
 
             <button type="button" className="copy-email" onClick={copyEmail}>
               {copied ? <CheckIcon /> : <CopyIcon />}
-              {copied ? 'Copied to clipboard' : 'Copy email address'}
+              <span>{copied ? 'Copied to clipboard!' : 'Copy email address'}</span>
             </button>
           </Reveal>
 
           <Reveal delay={160}>
             <dl className="contact-details">
               <div className="contact-detail">
-                <dt>Based in</dt>
-                <dd>{site.location}</dd>
+                <dt>Location</dt>
+                <dd>{site.location} (PKT, UTC+5)</dd>
               </div>
               <div className="contact-detail">
-                <dt>Phone</dt>
+                <dt>University</dt>
+                <dd>{site.university}</dd>
+              </div>
+              <div className="contact-detail">
+                <dt>Phone / WhatsApp</dt>
                 <dd>
                   <a className="link-line" href={site.phoneHref}>
                     {site.phone}
@@ -75,8 +83,8 @@ export default function Contact() {
                 </dd>
               </div>
               <div className="contact-detail">
-                <dt>Status</dt>
-                <dd>Open to freelance</dd>
+                <dt>Availability</dt>
+                <dd>Active &amp; Open for Commissions</dd>
               </div>
             </dl>
 
@@ -89,8 +97,9 @@ export default function Contact() {
                   rel={
                     social.href.startsWith('http') ? 'noopener noreferrer' : undefined
                   }
+                  className="contact-social-pill"
                 >
-                  {social.label}
+                  <span>{social.label}</span>
                   <ArrowUpRight />
                 </a>
               ))}

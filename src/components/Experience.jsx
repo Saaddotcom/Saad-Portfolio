@@ -7,12 +7,12 @@ export default function Experience() {
       <div className="container">
         <Reveal className="section-head">
           <div>
-            <p className="section-index">03 — Background</p>
+            <p className="section-index">03. Background &amp; Path</p>
             <h2 className="section-title">
-              Education &amp; <em>practice.</em>
+              Education &amp; <em>independent practice.</em>
             </h2>
           </div>
-          <p className="eyebrow">2025 — Present</p>
+          <p className="eyebrow">2025 to Present</p>
         </Reveal>
 
         <div className="timeline">
