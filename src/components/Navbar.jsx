@@ -1,36 +1,26 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { socials, site } from '../data/site'
-import { startScroll, stopScroll } from '../lib/smoothScroll'
+import { scrollToElement, startScroll, stopScroll } from '../lib/smoothScroll'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ThemeToggle from './ThemeToggle'
 import AvailabilityBadge from './AvailabilityBadge'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const desktopLinks = [
   { label: 'About', to: '/#about', sectionId: 'about' },
   { label: 'Work', to: '/work', sectionId: 'work' },
   { label: 'Contact', to: '/#contact', sectionId: 'contact' },
-  { label: ' :D ', to: '/#lab', sectionId: 'lab' }
+  { label: ':D', to: '/#lab', sectionId: 'lab' }
 ]
 
 const menuLinks = [
   { label: 'About', to: '/#about', index: '01', sectionId: 'about' },
   { label: 'Work', to: '/work', index: '02', sectionId: 'work' },
   { label: 'Contact', to: '/#contact', index: '03', sectionId: 'contact' },
-  { label: ' :D ', to: '/#lab', index: '04', sectionId: 'lab' }
+  { label: ':D', to: '/#lab', index: '04', sectionId: 'lab' }
 ]
 
-function isActivePath(to, location) {
-  if (to === '/work') return location.pathname.startsWith('/work')
-  if (to === '/#work') return location.pathname === '/' && location.hash === '#work'
-  if (to === '/#lab') return location.pathname === '/' && location.hash === '#lab'
-  if (to === '/#about') return location.pathname === '/' && location.hash === '#about'
-  if (to === '/#contact') return location.pathname === '/' && location.hash === '#contact'
-  return false
-}
+const spyIds = ['about', 'work', 'contact', 'lab']
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -71,37 +61,78 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    if (location.pathname !== '/') return
+    if (location.pathname !== '/') {
+      setActiveSection(null)
+      return undefined
+    }
 
-    const sectionIds = ['about', 'work', 'experience', 'skills', 'contact', 'lab']
-    const triggers = []
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1))
+      if (spyIds.includes(id)) setActiveSection(id)
+    }
 
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id)
-      if (!element) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const header = document.querySelector('.site-header')
+      const line = (header?.offsetHeight ?? 72) + 1
+      let current = null
+      for (const id of spyIds) {
+        const element = document.getElementById(id)
+        if (!element) continue
+        const rect = element.getBoundingClientRect()
+        if (rect.top <= line && rect.bottom > line) {
+          current = id
+          break
+        }
+      }
+      setActiveSection(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
 
-      const st = ScrollTrigger.create({
-        trigger: element,
-        start: 'top center',
-        end: 'bottom center',
-        onEnter: () => setActiveSection(id),
-        onEnterBack: () => setActiveSection(id),
-        onLeave: () => {},
-        onLeaveBack: () => {}
-      })
-      triggers.push(st)
-    })
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    const t1 = setTimeout(update, 120)
+    const t2 = setTimeout(update, 600)
 
     return () => {
-      triggers.forEach((st) => st.kill())
+      cancelAnimationFrame(frame)
+      clearTimeout(t1)
+      clearTimeout(t2)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
     }
-  }, [location.pathname])
+  }, [location.pathname, location.hash])
 
-  const getAriaCurrent = (link) => {
-    if (location.pathname !== '/') {
-      return isActivePath(link.to, location) ? 'page' : undefined
+  const routeSection = location.pathname.startsWith('/work')
+    ? 'work'
+    : location.pathname === '/'
+      ? activeSection
+      : null
+
+  const getAriaCurrent = (link) => (link.sectionId === routeSection ? 'page' : undefined)
+
+  const handleLinkClick = (link, event) => {
+    setOpen(false)
+
+    if (link.sectionId) setActiveSection(link.sectionId)
+    if (link.to === '/work') return
+
+    const hash = link.to.slice(1)
+    if (location.pathname === '/' && location.hash === hash) {
+      event.preventDefault()
+      document.body.classList.remove('menu-open')
+      startScroll()
+      const target = document.getElementById(link.sectionId)
+      if (!target) return
+      const header = document.querySelector('.site-header')
+      const offset = -((header?.offsetHeight ?? 68) + 16)
+      ScrollTrigger.refresh()
+      scrollToElement(target, offset)
     }
-    return link.sectionId === activeSection ? 'page' : undefined
   }
 
   return (
@@ -113,7 +144,7 @@ export default function Navbar() {
               <span className="brand-dot" aria-hidden="true" />
               <span className="brand-name">{site.name}</span>
             </Link>
-            <span className="brand-sub">AI &amp; Visual Design</span>
+            <span className="brand-sub">AI student &amp; visual designer</span>
           </div>
 
           <div className="nav-links">
@@ -122,6 +153,7 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 aria-current={getAriaCurrent(link)}
+                onClick={(event) => handleLinkClick(link, event)}
               >
                 {link.label}
               </Link>
@@ -165,11 +197,7 @@ export default function Navbar() {
                 key={link.to}
                 to={link.to}
                 aria-current={getAriaCurrent(link)}
-                onClick={() => {
-                  setOpen(false)
-                  document.body.classList.remove('menu-open')
-                  startScroll()
-                }}
+                onClick={(event) => handleLinkClick(link, event)}
               >
                 <span className="mobile-link-text">{link.label}</span>
                 <span className="mobile-link-idx">{link.index}</span>
@@ -179,7 +207,7 @@ export default function Navbar() {
 
           <div className="mobile-menu-foot">
             <div>
-              <p className="eyebrow">Direct Contact</p>
+              <p className="eyebrow">Direct contact</p>
               <a className="link-line" href={`mailto:${site.email}`}>
                 {site.email}
               </a>

@@ -40,8 +40,8 @@ export default function DeckStack() {
     const x = e.clientX - rect.left - rect.width / 2
     const y = e.clientY - rect.top - rect.height / 2
     // Limit tilt angles for subtle tactile feel
-    const rx = -(y / (rect.height / 2)) * 7
-    const ry = (x / (rect.width / 2)) * 7
+    const rx = -(y / (rect.height / 2)) * 4
+    const ry = (x / (rect.width / 2)) * 4
     setTilt({ rx, ry })
   }
 
@@ -70,11 +70,11 @@ export default function DeckStack() {
       onKeyDown={handleKeyDown}
       tabIndex={0}
       role="region"
-      aria-label="Interactive portfolio card stack. Use arrow keys to cycle cards."
+      aria-label="Featured work card stack. Use arrow keys to cycle cards."
     >
       <div className="deck-header">
         <div className="deck-tag-group">
-          <span className="deck-badge">Interactive Stack</span>
+          <span className="deck-badge">Featured work</span>
           <span className="deck-count">
             {String(activeIndex + 1).padStart(2, '0')} / {String(deckItems.length).padStart(2, '0')}
           </span>
@@ -189,7 +189,7 @@ export default function DeckStack() {
               className="deck-btn deck-btn--live"
               onClick={(e) => e.stopPropagation()}
             >
-              Live App
+              Live app
               <ExternalIcon />
             </a>
           )}
@@ -198,7 +198,7 @@ export default function DeckStack() {
             className="deck-btn deck-btn--primary"
             onClick={(e) => e.stopPropagation()}
           >
-            Inspect Piece
+            View project
             <ArrowUpRight />
           </Link>
         </div>

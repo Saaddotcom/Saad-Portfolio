@@ -26,11 +26,11 @@ export default function Contact() {
       <div className="container">
         <Reveal>
           <div className="contact-head-meta">
-            <p className="section-index">05. Inquiries &amp; Collaborations</p>
+            <p className="section-index">05 / Contact</p>
             <AvailabilityBadge />
           </div>
           <h2 className="contact-title">
-            Let&apos;s build something <em>worth stopping for.</em>
+            Let&apos;s build something <em>worth stopping for</em>
           </h2>
         </Reveal>
 
@@ -41,26 +41,26 @@ export default function Contact() {
               <ArrowUpRight />
             </a>
             <p className="contact-note">
-              Open for freelance commissions, poster art direction, automotive projects,
-              and AI-driven creative collaborations. Based in Karachi, working worldwide.
+              Open for freelance work, poster art direction, automotive projects, and collaborations.
+              Based in Karachi, working remotely.
             </p>
 
             <div className="contact-actions">
               <a
                 className="btn btn-primary"
-                href={`mailto:${site.email}?subject=Project%20Inquiry%20%E2%80%94%20Muhammad%20Saad`}
+                href={`mailto:${site.email}?subject=Project%20inquiry%20%E2%80%94%20Muhammad%20Saad`}
               >
-                Start an Inquiry
+                Send an email
                 <ArrowUpRight />
               </a>
               <a className="btn btn-ghost" href={site.resume} download>
-                Download Resume
+                Download resume
               </a>
             </div>
 
             <button type="button" className="copy-email" onClick={copyEmail}>
               {copied ? <CheckIcon /> : <CopyIcon />}
-              <span>{copied ? 'Copied to clipboard!' : 'Copy email address'}</span>
+              <span>{copied ? 'Copied' : 'Copy email address'}</span>
             </button>
           </Reveal>
 
@@ -84,7 +84,7 @@ export default function Contact() {
               </div>
               <div className="contact-detail">
                 <dt>Availability</dt>
-                <dd>Active &amp; Open for Commissions</dd>
+                <dd>Open for select projects</dd>
               </div>
             </dl>
 
@@ -97,7 +97,7 @@ export default function Contact() {
                   rel={
                     social.href.startsWith('http') ? 'noopener noreferrer' : undefined
                   }
-                  className="contact-social-pill"
+                  className="contact-social-link"
                 >
                   <span>{social.label}</span>
                   <ArrowUpRight />

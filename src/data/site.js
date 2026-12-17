@@ -2,18 +2,18 @@ export const site = {
   name: 'Muhammad Saad',
   firstName: 'Muhammad',
   lastName: 'Saad',
-  role: 'AI Student & Visual Designer',
-  title: 'Visual stories built with intent.',
-  subrole: 'Dark anime & automotive posters, AI-assisted workflows & interactive builds',
+  role: 'AI student & visual designer',
+  title: 'Dark anime, automotive posters, and browser-built tools.',
+  subrole: 'Dark anime and automotive posters, AI-assisted image work, and interactive builds',
   location: 'Karachi, Pakistan',
   university: 'UBIT, University of Karachi',
-  degree: 'BS Artificial Intelligence (2025–Present)',
+  degree: 'BS Artificial Intelligence (2025–present)',
   email: 'saadtajamul5@gmail.com',
   phone: '+92 334 9291265',
   phoneHref: 'tel:+923349291265',
   resume: '/M.Saad_RESUME.pdf',
-  availability: 'Available for freelance commissions & internships',
-  statusTag: 'Open for select projects & collabs',
+  availability: 'Available for freelance work and internships',
+  statusTag: 'Open for select projects',
   timeZone: 'Asia/Karachi',
   timeZoneLabel: 'PKT (UTC+5)',
   subdeckUrl: 'https://subdeck-tau.vercel.app/',
@@ -39,39 +39,39 @@ export const facts = [
   { label: 'Based in', value: 'Karachi, Pakistan' },
   { label: 'Studying', value: 'BS Artificial Intelligence' },
   { label: 'University', value: 'UBIT, University of Karachi' },
-  { label: 'Design focus', value: 'Dark anime, automotive & key visuals' },
-  { label: 'Code & tools', value: 'Python, React, Vite, AI synthesis' },
-  { label: 'Status', value: 'Available for freelance & collaborations' }
+  { label: 'Design focus', value: 'Dark anime, automotive, and key visuals' },
+  { label: 'Code and tools', value: 'Python, React, Vite, AI image synthesis' },
+  { label: 'Status', value: 'Available for freelance work and collaborations' }
 ]
 
 export const capabilities = [
   {
     index: '01',
-    title: 'Poster & Visual Design',
-    category: 'Design Craft',
+    title: 'Poster & visual design',
+    category: 'Design craft',
     description:
-      'High-impact visual systems, dark anime character studies, automotive compositions, and typography built around hierarchy, contrast, and tension.'
+      'Character studies, automotive compositions, and type-led layouts built around hierarchy, contrast, and composition.'
   },
   {
     index: '02',
-    title: 'AI-Assisted Art Direction',
-    category: 'Creative Tech',
+    title: 'AI-assisted art direction',
+    category: 'Creative tech',
     description:
-      'Generative imagery synthesis combined with disciplined manual composition, color grading, silhouette editing, and layout refinement in Canva.'
+      'Generative image tests followed by manual editing: silhouettes, color grading, and layout work in Canva.'
   },
   {
     index: '03',
-    title: 'Interactive Web & Systems',
-    category: 'Code & Builds',
+    title: 'Interactive web & systems',
+    category: 'Code & builds',
     description:
-      'Building fast, tactile browser experiences like SUBDECK with vanilla JavaScript, Web Audio, and lightweight server tooling.'
+      'Browser tools built with vanilla JavaScript and Web Audio. SUBDECK is the current example: an 8-voice groovebox and loop station.'
   },
   {
     index: '04',
-    title: 'Social & Editorial Formats',
-    category: 'Content Systems',
+    title: 'Social & editorial formats',
+    category: 'Content systems',
     description:
-      'Designing natively for 9:16 mobile feeds, cinematic 16:9 banners, and high-resolution print art that preserves character at every scale.'
+      'Native crops for 9:16 feeds, 16:9 banners, and print-ready posters that keep their detail at different sizes.'
   }
 ]
 
@@ -85,36 +85,26 @@ export const tools = [
   'Alight Motion'
 ]
 
-export const vibeTags = [
-  'High-Impact Posters',
-  'JDM & Hypercar Automotive',
-  'Dark Anime & Lore',
-  'AI Synthesis Workflows',
-  'Editorial Grid Systems',
-  'Interactive Web Apps',
-  'Zero Agency Fluff'
-]
-
 export const timeline = [
   {
-    period: '2025 — Present',
+    period: '2025 — present',
     title: 'BS Artificial Intelligence',
     place: 'UBIT, University of Karachi',
     description:
-      'Building foundational depth in computer science, machine learning, and data structures while engineering creative workflows.'
+      'Studying computer science, machine learning, and data structures while building visual and front-end projects alongside coursework.'
   },
   {
-    period: '2025 — Present',
-    title: 'Independent Visual Practice',
-    place: 'Self-Directed Studio',
+    period: '2025 — present',
+    title: 'Independent visual practice',
+    place: 'Karachi, Pakistan',
     description:
-      'Directing and producing poster series, automotive artwork, and character key visuals for clients and personal showcases.'
+      'Making poster series, automotive studies, and character key visuals for clients and personal projects.'
   },
   {
     period: '2026',
-    title: 'SUBDECK Project & Interactive Builds',
-    place: 'Web Project',
+    title: 'SUBDECK project',
+    place: 'Web build',
     description:
-      'Built SUBDECK (https://subdeck-tau.vercel.app/), a browser-based 8-voice groovebox and live loop station with 16-bit stereo WAV recording.'
+      'Built an 8-voice groovebox and live loop station that runs in the browser and records 16-bit stereo WAV files.'
   }
 ]

@@ -41,13 +41,13 @@ export default function Hero() {
         {/* Left Column: Sharp Positioning & Action Hub */}
           <div className="hero-content">
             <h1 className="hero-title">
-              Visual intensity <em>engineered</em> with craft.
+              Dark anime posters and <em>browser-built tools</em>
             </h1>
 
           <p className="hero-sub">
-            I&apos;m <strong>Saad</strong>, an AI student at UBIT (University of Karachi) and visual designer.
-            I direct high-contrast dark anime and automotive poster systems, explore generative AI synthesis pipelines,
-            and build tactile web projects like{' '}
+            I&apos;m <strong>Saad</strong>, an AI student at UBIT in Karachi and a visual designer.
+            I make dark anime and automotive posters, test generative image workflows,
+            and build browser tools like{' '}
             <a
               href={site.subdeckUrl}
               target="_blank"
@@ -61,7 +61,7 @@ export default function Hero() {
 
           <div className="hero-actions-redesign">
             <a className="btn btn-primary btn-hero" href="#work">
-              Explore Work
+              View work
               <ArrowDown />
             </a>
 
@@ -69,15 +69,15 @@ export default function Hero() {
               type="button"
               className="btn btn-ghost btn-copy-hero"
               onClick={copyEmail}
-              title="Copy email to clipboard"
+              title="Copy email address"
             >
               {copied ? <CheckIcon /> : <CopyIcon />}
-              <span>{copied ? 'Copied Email!' : 'Copy Email'}</span>
+              <span>{copied ? 'Copied' : 'Copy Email'}</span>
             </button>
           </div>
 
           <div className="hero-quick-hubs">
-            <span className="quick-hubs-label">Direct hubs:</span>
+            <span className="quick-hubs-label">Quick links:</span>
             <div className="quick-hubs-links">
               <a
                 href={site.subdeckUrl}
@@ -117,7 +117,7 @@ export default function Hero() {
 
       <div className="hero-foot">
         <a className="hero-scroll" href="#work">
-          <span>Scroll to explore catalog</span>
+          <span>Scroll to selected work</span>
           <ArrowDown />
         </a>
         <div className="hero-foot-links">

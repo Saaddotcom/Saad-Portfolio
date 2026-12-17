@@ -59,7 +59,7 @@ export default function Footer() {
           <div className="footer-brand-wrap">
             <p className="footer-brand">{site.name}</p>
             <p className="footer-tag">
-              AI Student at UBIT (University of Karachi) &amp; Visual Designer. Dark anime, automotive poster systems &amp; interactive builds.
+              AI student at UBIT in Karachi and visual designer. Dark anime posters, automotive studies, and interactive builds.
             </p>
             <div className="footer-status-pill">
               <span className="live-dot" />
@@ -71,22 +71,22 @@ export default function Footer() {
             <div className="footer-col">
               <p className="eyebrow">Explore</p>
               <Link to="/#top">Home</Link>
-              <Link to="/#work">Selected Works</Link>
-              <Link to="/#lab">The Lab</Link>
-              <Link to="/work">Complete Archive</Link>
+              <Link to="/#work">Selected work</Link>
+              <Link to="/#lab">Lab</Link>
+              <Link to="/work">Full archive</Link>
               <Link to="/#about">About</Link>
               <Link to="/#contact">Contact</Link>
             </div>
 
             <div className="footer-col">
-              <p className="eyebrow">Projects &amp; Code</p>
+              <p className="eyebrow">Projects and code</p>
               <a
                 href={site.subdeckUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-external-link"
               >
-                <span>SUBDECK App</span>
+                <span>SUBDECK app</span>
                 <ExternalIcon />
               </a>
               <a
@@ -95,7 +95,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="footer-external-link"
               >
-                <span>GitHub Profile</span>
+                <span>GitHub</span>
                 <ExternalIcon />
               </a>
               <a
@@ -110,7 +110,7 @@ export default function Footer() {
             </div>
 
             <div className="footer-col">
-              <p className="eyebrow">Direct Contact</p>
+              <p className="eyebrow">Direct contact</p>
               <a href={`mailto:${site.email}`}>{site.email}</a>
               <a href={site.phoneHref}>{site.phone}</a>
               <a href={site.resume} download>
@@ -122,9 +122,9 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>
-            Copyright {new Date().getFullYear()} {site.name} • Karachi, Pakistan
+            © {new Date().getFullYear()} {site.name} · Karachi, Pakistan
           </span>
-          <span className="footer-clock">Studio Time: Karachi {time || 'PKT'}</span>
+          <span className="footer-clock">Karachi {time || 'PKT'}</span>
           <button type="button" className="to-top" onClick={backToTop} aria-label="Back to top of page">
             Back to top
             <ArrowUp />

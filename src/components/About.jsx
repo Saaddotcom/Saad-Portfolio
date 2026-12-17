@@ -13,46 +13,46 @@ const beats = [
   {
     id: 'visual',
     className: 'about-h-beat about-h-beat--ember',
-    label: '02. Visual Tension',
+    label: '02 / Visual work',
     title: (
       <>
-        Poster craft.
+        Poster work
         <br />
-        <em>Dark anime &amp; automotive.</em>
+        <em>Dark anime and automotive</em>
       </>
     ),
-    line: 'Silhouette, lighting vectors, and uncompromising type.',
-    tags: ['Sukuna Studies', 'Porsche 911', 'Editorial Grids']
+    line: 'Character studies, car culture, and type-led layouts.',
+    tags: ['Character studies', 'Automotive posters', 'Editorial grids']
   },
   {
     id: 'builds',
     className: 'about-h-beat',
-    label: '03. Tactile Builds',
+    label: '03 / Browser builds',
     title: (
       <>
-        Browser instruments.
+        Browser instruments
         <br />
-        <em>SUBDECK.</em>
+        <em>SUBDECK</em>
       </>
     ),
-    line: '8-voice groovebox. Live loop station. 16-bit stereo WAV.',
-    tags: ['Web Audio API', 'Vanilla JS', 'Interactive Web'],
+    line: 'An 8-voice groovebox and live loop station in the browser.',
+    tags: ['Web Audio API', 'Vanilla JS', 'Interactive web'],
     link: { label: 'View SUBDECK', href: site.subdeckUrl }
   },
   {
     id: 'available',
     className: 'about-h-beat about-h-beat--ember',
-    label: '04. Available',
+    label: '04 / Availability',
     title: (
       <>
         Open for
         <br />
-        <em>commissions.</em>
+        <em>commissions</em>
       </>
     ),
-    line: 'Freelance, internships, and collaborations.',
-    tags: ['Freelance', 'Internships', 'Collabs'],
-    link: { label: 'Download Resume', href: site.resume, download: true }
+    line: 'Freelance work, internships, and collaborations.',
+    tags: ['Freelance', 'Internships', 'Collaboration'],
+    link: { label: 'Download resume', href: site.resume, download: true }
   }
 ]
 
@@ -66,7 +66,7 @@ export default function About() {
     () => {
       const media = gsap.matchMedia()
 
-      media.add('(min-width: 641px) and (prefers-reduced-motion: no-preference)', () => {
+      media.add('(prefers-reduced-motion: no-preference)', () => {
         const section = sectionRef.current
         const track = trackRef.current
         const photo = photoRef.current
@@ -157,7 +157,7 @@ export default function About() {
         }
       })
 
-      media.add('(max-width: 640px), (prefers-reduced-motion: reduce)', () => {
+      media.add('(prefers-reduced-motion: reduce)', () => {
         setIntroStep(0)
         if (trackRef.current) gsap.set(trackRef.current, { x: 0 })
         if (photoRef.current) {
@@ -186,12 +186,10 @@ export default function About() {
       })
     }
 
-    window.addEventListener('intro:done', refresh)
     window.addEventListener('load', refresh)
 
     return () => {
       cancelled = true
-      window.removeEventListener('intro:done', refresh)
       window.removeEventListener('load', refresh)
     }
   }, [])
@@ -207,7 +205,7 @@ export default function About() {
 
         <div className="about-h-intro">
           <div className="about-h-intro-panel">
-            <h2 className="about-h-intro-word">Heya!</h2>
+            <h2 className="about-h-intro-word">Hey</h2>
           </div>
 
           <div className="about-h-intro-panel">
@@ -220,7 +218,7 @@ export default function About() {
                 <TechText
                   text="Muhammad"
                   fontSize={400}
-                  fontWeight={800}
+                  fontWeight={600}
                   letterSpacing={-0.06}
                   color="currentColor"
                   accentColor="currentColor"
@@ -239,7 +237,7 @@ export default function About() {
                 <TechText
                   text="Saad"
                   fontSize={400}
-                  fontWeight={800}
+                  fontWeight={600}
                   letterSpacing={-0.06}
                   color="currentColor"
                   accentColor="currentColor"
@@ -261,19 +259,19 @@ export default function About() {
         <div className="about-h-panel">
           <div className="about-h-panel-inner">
             <div className="about-h-beat">
-              <p className="about-h-beat-label">01. AI Student</p>
+              <p className="about-h-beat-label">01 / AI student</p>
               <h2 className="about-h-beat-title">
-                At UBIT,
+                AI student at UBIT,
                 <br />
-                <em>Karachi.</em>
+                <em>Karachi</em>
               </h2>
               <p className="about-h-beat-line">
-                BS Artificial Intelligence, building visual systems across print and screen.
+                BS Artificial Intelligence, building visual work across print and screen.
               </p>
               <div className="about-h-beat-tags">
                 <span className="about-h-tag">BS Artificial Intelligence</span>
-                <span className="about-h-tag">Visual Systems</span>
-                <span className="about-h-tag">2025 &mdash; Present</span>
+                <span className="about-h-tag">Visual systems</span>
+                <span className="about-h-tag">2025 &mdash; present</span>
               </div>
             </div>
           </div>
@@ -293,7 +291,7 @@ export default function About() {
               </div>
               <figcaption className="about-h-photo-caption">
                 <span>{site.name}</span>
-                <span>Karachi, PK &bull; 2026</span>
+                <span>Karachi, Pakistan &middot; 2026</span>
               </figcaption>
             </figure>
           </div>

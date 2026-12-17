@@ -17,10 +17,9 @@ export default class ErrorBoundary extends Component {
         <div className="app-error" role="alert">
           <div className="app-error-card">
             <p className="app-error-index">Unexpected render error</p>
-            <h1>This frame didn&apos;t set.</h1>
+            <h1>Something went wrong</h1>
             <p>
-              Something broke while painting the page. Reload to restore the portfolio, or head
-              back to the home view.
+              Something broke while rendering this page. Reload to try again, or return home.
             </p>
             <div className="app-error-actions">
               <button

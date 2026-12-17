@@ -21,7 +21,7 @@ export default function SelectedWork() {
     () => {
       const media = gsap.matchMedia()
 
-      media.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+      media.add('(prefers-reduced-motion: no-preference)', () => {
         const section = sectionRef.current
         const track = trackRef.current
         const ctaSlide = ctaRef.current
@@ -109,7 +109,7 @@ export default function SelectedWork() {
         }
       })
 
-      media.add('(max-width: 900px), (prefers-reduced-motion: reduce)', () => {
+      media.add('(prefers-reduced-motion: reduce)', () => {
         if (trackRef.current) {
           gsap.killTweensOf(trackRef.current)
           gsap.set(trackRef.current, { clearProps: 'transform' })
@@ -142,12 +142,10 @@ export default function SelectedWork() {
       })
     }
 
-    window.addEventListener('intro:done', refresh)
     window.addEventListener('load', refresh)
 
     return () => {
       cancelled = true
-      window.removeEventListener('intro:done', refresh)
       window.removeEventListener('load', refresh)
     }
   }, [])
@@ -161,14 +159,14 @@ export default function SelectedWork() {
       <div className="container">
         <div className="section-head sw-head">
           <div>
-            <p className="section-index">02. Selected Works</p>
+            <p className="section-index">02 / Selected work</p>
             <h2 className="section-title">
-              Visuals that hold a <em>second look.</em>
+              Visuals that hold a <em>second look</em>
             </h2>
           </div>
           <div className="section-head-side">
             <Link className="btn btn-ghost btn-small" to="/work">
-              Full Gallery ({projects.length})
+              Full gallery ({projects.length})
               <ArrowUpRight />
             </Link>
           </div>
@@ -225,10 +223,10 @@ export default function SelectedWork() {
 
             <div className="sw-slide sw-slide--cta" ref={ctaRef}>
               <div className="sw-cta-wrap">
-                <p className="sw-cta-eyebrow">Selected Works 01 &mdash; 03</p>
-                <h3 className="sw-cta-title">See the full archive.</h3>
+                <p className="sw-cta-eyebrow">Selected work 01 &mdash; 03</p>
+                <h3 className="sw-cta-title">See the full archive</h3>
                 <Link className="m3-btn" to="/work">
-                  View All Work
+                  View all work
                   <ArrowUpRight />
                 </Link>
               </div>

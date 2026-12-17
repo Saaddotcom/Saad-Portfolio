@@ -1,5 +1,4 @@
-import { capabilities, tools, vibeTags } from '../data/site'
-import Marquee from './Marquee'
+import { capabilities, tools } from '../data/site'
 import Reveal from './Reveal'
 
 export default function Skills() {
@@ -8,14 +7,13 @@ export default function Skills() {
       <div className="container">
         <Reveal className="section-head">
           <div>
-            <p className="section-index">04. Capabilities &amp; Stack</p>
+            <p className="section-index">04 / Capabilities</p>
             <h2 className="section-title">
-              Craft systems &amp; <em>creative toolkit.</em>
+              What I make and <em>what I use</em>
             </h2>
           </div>
         </Reveal>
 
-        {/* Structured Capability Cards */}
         <div className="capabilities-grid">
           {capabilities.map((cap, idx) => (
             <Reveal key={cap.title} className="capability-card" delay={idx * 60}>
@@ -29,26 +27,28 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Kinetic Marquees */}
-        <Reveal className="skills-marquees" delay={80}>
-          <Marquee items={capabilities.map((item) => item.title)} duration={38} />
-          <Marquee items={tools} reverse duration={28} />
-          <Marquee items={vibeTags} duration={42} />
+        <Reveal className="skills-tools" delay={80}>
+          <p className="eyebrow">Tools</p>
+          <ul className="skills-tag-list">
+            {tools.map((tool) => (
+              <li key={tool} className="skill-tag">{tool}</li>
+            ))}
+          </ul>
         </Reveal>
 
         <Reveal className="skills-foot" delay={120}>
           <div>
-            <p className="eyebrow">Visual Focus</p>
+            <p className="eyebrow">Visual focus</p>
             <p>
-              Dark anime aesthetics, automotive precision, and high-contrast poster typography,
-              from rough generative prompt to final print-grade vector asset.
+              Dark anime aesthetics, automotive precision, and high-contrast poster type.
+              Work starts with rough image tests and ends with a cleaned print or screen asset.
             </p>
           </div>
           <div>
-            <p className="eyebrow">Technical Foundation</p>
+            <p className="eyebrow">Technical foundation</p>
             <p>
-              BS Artificial Intelligence at UBIT, studying algorithmic foundations, Python,
-              and data structures while deploying front-end builds on Vercel.
+              BS Artificial Intelligence at UBIT. I study algorithms, Python, and data structures
+              while shipping front-end builds on Vercel.
             </p>
           </div>
         </Reveal>

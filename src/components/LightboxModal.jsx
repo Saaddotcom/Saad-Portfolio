@@ -24,7 +24,7 @@ export default function LightboxModal({ isOpen, onClose, imageSrc, title, subtit
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`${title} image inspector`}
+      aria-label={`${title} image viewer`}
     >
       <div className="lightbox-container" onClick={(e) => e.stopPropagation()}>
         <div className="lightbox-bar">
@@ -39,7 +39,7 @@ export default function LightboxModal({ isOpen, onClose, imageSrc, title, subtit
             aria-label="Close image inspection"
           >
             <CloseIcon />
-            <span>Close (ESC)</span>
+            <span>Close (Esc)</span>
           </button>
         </div>
 

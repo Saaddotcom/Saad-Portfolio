@@ -34,7 +34,7 @@ export default function ProjectPage() {
         <div className="project-top">
           <Link className="back-link" to="/work">
             <ArrowLeft />
-            <span>All Catalog ({projects.length})</span>
+            <span>All work ({projects.length})</span>
           </Link>
           <div className="project-top-right">
             <span className="project-index">
@@ -63,7 +63,7 @@ export default function ProjectPage() {
                 rel="noopener noreferrer"
                 className="btn btn-primary btn-small"
               >
-                Launch Live App
+                Launch live app
                 <ExternalIcon />
               </a>
             )}
@@ -74,7 +74,7 @@ export default function ProjectPage() {
                 rel="noopener noreferrer"
                 className="btn btn-ghost btn-small"
               >
-                View Repository
+                View repository
                 <ExternalIcon />
               </a>
             )}
@@ -94,7 +94,7 @@ export default function ProjectPage() {
                 setLightboxOpen(true)
               }
             }}
-            aria-label="Click to inspect high-resolution artwork"
+            aria-label="View full-resolution artwork"
           >
             <img
               src={project.image}
@@ -104,7 +104,7 @@ export default function ProjectPage() {
             />
             <div className="project-cover-hover-cue">
               <ZoomInIcon />
-              <span>Click to inspect full resolution</span>
+              <span>View full resolution</span>
             </div>
           </div>
         </Reveal>
@@ -117,12 +117,12 @@ export default function ProjectPage() {
         {/* Overview & Facts Grid */}
         <div className="project-body">
           <Reveal className="project-overview-block">
-            <h2 className="project-section-heading">Overview &amp; Concept</h2>
+            <h2 className="project-section-heading">Overview</h2>
             <p className="project-overview">{project.overview}</p>
           </Reveal>
 
           <Reveal delay={80} className="project-facts-block">
-            <h2 className="project-section-heading">Specifications</h2>
+            <h2 className="project-section-heading">Details</h2>
             <dl className="project-facts">
               <div className="project-fact">
                 <dt>Role</dt>
@@ -148,7 +148,7 @@ export default function ProjectPage() {
         {project.approach && project.approach.length > 0 && (
           <section className="project-approach">
             <Reveal>
-              <h2 className="project-section-heading">Design Execution &amp; Approach</h2>
+              <h2 className="project-section-heading">Approach</h2>
               <ol className="approach-list">
                 {project.approach.map((step, stepIndex) => (
                   <li key={step} className="approach-item">
@@ -175,7 +175,7 @@ export default function ProjectPage() {
         <nav className="project-nav" aria-label="Project navigation">
           {previous ? (
             <Link to={`/work/${previous.slug}`} className="project-nav-item project-nav-item--prev">
-              <span className="project-nav-cue">← Previous Piece</span>
+              <span className="project-nav-cue">← Previous project</span>
               <span className="project-nav-title">{previous.title}</span>
               <span className="project-nav-cat">{previous.category}</span>
             </Link>
@@ -185,7 +185,7 @@ export default function ProjectPage() {
 
           {next ? (
             <Link to={`/work/${next.slug}`} className="project-nav-item project-nav-item--next">
-              <span className="project-nav-cue">Next Piece →</span>
+              <span className="project-nav-cue">Next project →</span>
               <span className="project-nav-title">{next.title}</span>
               <span className="project-nav-cat">{next.category}</span>
             </Link>
@@ -197,7 +197,7 @@ export default function ProjectPage() {
         <div className="project-back-foot">
           <Link className="btn btn-ghost btn-small" to="/work">
             <ArrowLeft />
-            Back to All Works
+            Back to all work
           </Link>
         </div>
       </div>

@@ -62,6 +62,7 @@ export function scrollToElement(element, offset = 0) {
   if (!element) return
 
   if (instance) {
+    instance.resize()
     instance.scrollTo(element, {
       offset,
       duration: 1.2,

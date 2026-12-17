@@ -6,10 +6,8 @@ import {
   useRef,
   useState
 } from 'react'
-import { flushSync } from 'react-dom'
 
 const THEME_STORAGE_KEY = 'saad_portfolio_theme'
-const BURN_MS = 760
 
 const ThemeContext = createContext({
   theme: 'dark',
@@ -31,17 +29,10 @@ function readInitialTheme() {
   return 'dark'
 }
 
-function paperFor(theme) {
-  return theme === 'dark' ? '#0a0c12' : '#e8ebf7'
-}
-
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(readInitialTheme)
-  const [fallbackBurn, setFallbackBurn] = useState(null)
   const themeRef = useRef(theme)
   themeRef.current = theme
-  const transitionRef = useRef(null)
-  const burnTimerRef = useRef(0)
 
   useEffect(() => {
     const root = document.documentElement
@@ -55,58 +46,9 @@ export function ThemeProvider({ children }) {
   }, [theme])
 
   const applyTheme = useCallback((next) => {
-    const current = themeRef.current
-    if (next === current) return
+    if (next === themeRef.current) return
     themeRef.current = next
-
-    const reduced =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (reduced) {
-      try {
-        transitionRef.current?.skipTransition?.()
-      } catch {
-        // Ignore stale transition handles
-      }
-      transitionRef.current = null
-      setFallbackBurn(null)
-      setTheme(next)
-      return
-    }
-
-    if (typeof document !== 'undefined' && typeof document.startViewTransition === 'function') {
-      try {
-        transitionRef.current?.skipTransition?.()
-      } catch {
-        // Ignore stale transition handles
-      }
-
-      try {
-        const transition = document.startViewTransition(() => {
-          flushSync(() => setTheme(next))
-        })
-        transitionRef.current = transition
-        transition.ready.catch(() => {})
-        transition.updateCallbackDone.catch(() => {})
-        transition.finished
-          .catch(() => {})
-          .finally(() => {
-            if (transitionRef.current === transition) transitionRef.current = null
-          })
-        return
-      } catch {
-        // Fall through to the lightweight overlay fallback
-      }
-    }
-
-    window.clearTimeout(burnTimerRef.current)
-    flushSync(() => {
-      setFallbackBurn({ id: Date.now(), from: current })
-      setTheme(next)
-    })
-    burnTimerRef.current = window.setTimeout(() => setFallbackBurn(null), BURN_MS)
+    setTheme(next)
   }, [])
 
   const toggleTheme = useCallback(() => {
@@ -120,31 +62,9 @@ export function ThemeProvider({ children }) {
     [applyTheme]
   )
 
-  useEffect(
-    () => () => {
-      window.clearTimeout(burnTimerRef.current)
-      try {
-        transitionRef.current?.skipTransition?.()
-      } catch {
-        // Ignore teardown races
-      }
-    },
-    []
-  )
-
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme: setThemeExplicit }}>
       {children}
-      {fallbackBurn && (
-        <div
-          key={fallbackBurn.id}
-          className="theme-burn-fallback"
-          style={{ '--burn-paper': paperFor(fallbackBurn.from) }}
-          aria-hidden="true"
-        >
-          <span className="theme-burn-ring" />
-        </div>
-      )}
     </ThemeContext.Provider>
   )
 }

@@ -23,9 +23,9 @@ export default function ColorSwatches({ swatches = [] }) {
   return (
     <div className="swatches-strip">
       <div className="swatches-header">
-        <span className="swatches-title">Color Palette</span>
+        <span className="swatches-title">Color palette</span>
         <span className="swatches-hint">
-          {copiedHex ? `Copied ${copiedHex}!` : 'Click swatch to copy hex'}
+          {copiedHex ? `Copied ${copiedHex}` : 'Click to copy hex'}
         </span>
       </div>
       <div className="swatches-row" role="group" aria-label="Project color palette swatches">

@@ -12,7 +12,7 @@ export default function NotFound() {
     <div className="page container not-found">
       <p className="section-index">404</p>
       <h1>
-        Lost the <em>frame.</em>
+        Lost the <em>frame</em>
       </h1>
       <p>
         This page doesn&apos;t exist, or it was edited out. Head back to the work or
